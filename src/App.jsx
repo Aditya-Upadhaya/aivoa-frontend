@@ -7,7 +7,7 @@ import CreateComplaint from "./pages/CreateComplaint";
 import ComplaintDetails from "./pages/ComplaintDetails";
 
 import Navbar from "./components/Navbar";
-import ProtectedRoute from "./components/projectroute";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 
 function App(){
