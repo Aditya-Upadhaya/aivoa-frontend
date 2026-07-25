@@ -1,74 +1,121 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Routes, Route, Link } from "react-router-dom";
 
-function Navbar(){
+import Home from "../pages/Home";
+import Login from "../pages/login";
+import Dashboard from "../pages/dashboard";
+import Complaint from "../pages/Complaint";
+import CreateComplaint from "../pages/CreateComplaint";
+import ComplaintDetails from "../pages/ComplaintDetails";
+import TrackComplaint from "../pages/TrackComplaint";
 
-  const navigate = useNavigate();
 
-
-  const logout = ()=>{
-
-    localStorage.removeItem("token");
-
-    navigate("/");
-
-  };
-
+function Navbar() {
 
   return (
+    <>
 
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
-
-      <div className="container">
-
+      {/* Navigation Bar */}
+      <nav
+        style={{
+          padding: "15px",
+          background: "#1f2937",
+          color: "white"
+        }}
+      >
 
         <Link 
-        className="navbar-brand"
-        to="/dashboard"
+          to="/" 
+          style={{margin:"10px", color:"white"}}
         >
-          AIVOA Complaint System
+          Home
         </Link>
 
 
-
-        <div className="d-flex">
-
-
-          <Link
-          className="btn btn-outline-light me-2"
-          to="/dashboard"
-          >
-            Dashboard
-          </Link>
+        <Link 
+          to="/login" 
+          style={{margin:"10px", color:"white"}}
+        >
+          Login
+        </Link>
 
 
-
-          <Link
-          className="btn btn-outline-light me-2"
-          to="/complaints"
-          >
-            Complaints
-          </Link>
-
+        <Link 
+          to="/dashboard" 
+          style={{margin:"10px", color:"white"}}
+        >
+          Dashboard
+        </Link>
 
 
-          <button
-          className="btn btn-danger"
-          onClick={logout}
-          >
-            Logout
-          </button>
+        <Link 
+          to="/complaint" 
+          style={{margin:"10px", color:"white"}}
+        >
+          Complaints
+        </Link>
 
 
-        </div>
+        <Link 
+          to="/create-complaint" 
+          style={{margin:"10px", color:"white"}}
+        >
+          Create Complaint
+        </Link>
 
 
-      </div>
+        <Link 
+          to="/track-complaint" 
+          style={{margin:"10px", color:"white"}}
+        >
+          Track Complaint
+        </Link>
 
 
-    </nav>
+      </nav>
 
+
+
+      <Routes>
+
+        <Route 
+          path="/" 
+          element={<Home />} 
+        />
+
+        <Route 
+          path="/login" 
+          element={<Login />} 
+        />
+
+        <Route 
+          path="/dashboard" 
+          element={<Dashboard />} 
+        />
+
+        <Route 
+          path="/complaint" 
+          element={<Complaint />} 
+        />
+
+        <Route 
+          path="/create-complaint" 
+          element={<CreateComplaint />} 
+        />
+
+        <Route 
+          path="/complaint-details/:id" 
+          element={<ComplaintDetails />} 
+        />
+
+        <Route 
+          path="/track-complaint" 
+          element={<TrackComplaint />} 
+        />
+
+      </Routes>
+
+    </>
   );
-
 }
 
 

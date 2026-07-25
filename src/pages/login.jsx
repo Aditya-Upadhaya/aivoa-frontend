@@ -1,162 +1,105 @@
 import { useState } from "react";
 import api from "../api/api";
+import { useNavigate } from "react-router-dom";
+
 
 function Login(){
 
-  const [email,setEmail] = useState("");
-  const [password,setPassword] = useState("");
-  const [loading,setLoading] = useState(false);
+    const [email,setEmail] = useState("");
+    const [password,setPassword] = useState("");
+
+    const navigate = useNavigate();
 
 
-  const login = async(e)=>{
+    const handleLogin = async(e)=>{
 
-    e.preventDefault();
+        e.preventDefault();
 
-    setLoading(true);
+        try{
 
+            const formData = new URLSearchParams();
 
-    try{
-
-      const res = await api.post("/auth/login",{
-        email,
-        password
-      });
+            formData.append("username",email);
+            formData.append("password",password);
 
 
-      localStorage.setItem(
-        "token",
-        res.data.access_token
-      );
+            const response = await api.post(
+                "/auth/login",
+                formData,
+                {
+                    headers:{
+                        "Content-Type":
+                        "application/x-www-form-urlencoded"
+                    }
+                }
+            );
 
 
-      alert("Login Successful");
+            localStorage.setItem(
+                "token",
+                response.data.access_token
+            );
 
 
-      window.location.href="/dashboard";
+            alert("Login Successful");
 
+
+            navigate("/dashboard");
+
+
+        }
+        catch(error){
+
+            console.log(error);
+            alert("Login Failed");
+
+        }
 
     }
-    catch(err){
-
-      console.log(err);
-
-      alert(
-        err.response?.data?.detail ||
-        "Login Failed"
-      );
-
-    }
-    finally{
-
-      setLoading(false);
-
-    }
-
-  };
 
 
 
-  return(
+    return(
+        <div>
 
-<div 
-className="container mt-5"
-style={{maxWidth:"450px"}}
->
+            <h2>Login</h2>
 
 
-<div className="card shadow p-4">
+            <form onSubmit={handleLogin}>
 
 
-<h2 className="text-center mb-4">
-AIVOA Login
-</h2>
+                <input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e)=>setEmail(e.target.value)}
+                />
 
 
-
-<form onSubmit={login}>
-
-
-<div className="mb-3">
-
-<label>Email</label>
-
-<input
-
-type="email"
-
-className="form-control"
-
-placeholder="Enter email"
-
-value={email}
-
-onChange={(e)=>setEmail(e.target.value)}
-
-required
-
-/>
-
-</div>
+                <br/>
 
 
-
-<div className="mb-3">
-
-<label>Password</label>
-
-
-<input
-
-type="password"
-
-className="form-control"
-
-placeholder="Enter password"
-
-value={password}
-
-onChange={(e)=>setPassword(e.target.value)}
-
-required
-
-/>
-
-</div>
+                <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e)=>setPassword(e.target.value)}
+                />
 
 
+                <br/>
 
 
-<button
-
-className="btn btn-primary w-100"
-
-disabled={loading}
-
->
+                <button type="submit">
+                    Login
+                </button>
 
 
-{
-loading
-?
-"Logging in..."
-:
-"Login"
-}
+            </form>
 
 
-</button>
-
-
-
-</form>
-
-
-</div>
-
-
-</div>
-
-  );
+        </div>
+    )
 
 }
 
